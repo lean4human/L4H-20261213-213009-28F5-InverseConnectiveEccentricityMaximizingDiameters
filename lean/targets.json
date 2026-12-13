@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-213009-28F5-InverseConnectiveEccentricityMaximizingDiameters",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c4e244e19bce88f6770c3a943ac7d3965a3c6f77e23719b2be60cfcac9e57cd4",
+      "source": {
+        "revision": "4444f175587892f0525b7017b3e7ed410b70ba58",
+        "path": "README.md",
+        "sha256": "2c823d1b348e5fb0f377e585af5a6415cfc349321fa21ad643a75a84355f4a43",
+        "authors": [
+          "Darja Rupnik Poklukar"
+        ],
+        "locator": "Section Seven, final paragraph, the question on classifying the maximizing diameters for the inverse connective eccentricity index",
+        "prior_credit": "Poklukar established the reduction to canonical caterpillars and gave the score at each feasible diameter. Trureturing formalized the residue-class criterion and proved that it gives all maximizing diameters in the requested range."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each order $n$ and exact maximum degree $\\Delta$ in the specified range, determine every diameter attained by a tree that maximizes the inverse connective eccentricity index\n$$\\xi_{ce}^{-1}(T)=\\sum_{v\\in V(T)}\\frac{\\operatorname{ecc}_T(v)}{\\deg_T(v)}.$$\nGive a rule in terms of $n$ and $\\Delta$ and prove both directions of the classification, including every tie.\n\nThe formal target uses the following residue-class rule. Put $c=\\Delta-2$. Feasible integer diameters lie in the interval\n$$\\left[\\left\\lceil\\frac{n+c-1}{c+1}\\right\\rceil,\\ n-c-1\\right].$$\nFor a feasible diameter $D$, write $K=n-1-D=qc+r$ with $0\\le r<c$, set $A(k)=k+\\frac{1}{k+2}-\\frac12$, and let $\\varepsilon_D=D\\bmod 2$. The canonical caterpillar score is\n$$\\begin{aligned}\nS(D)={}&\\frac{3D^2}{8}+\\frac{3D}{2}+\\frac{\\varepsilon_D}{8}+K\\\\\n&+A(c)\\left(qD-\\left\\lfloor\\frac{(q+1)^2}{4}\\right\\rfloor\\right)\n +A(r)\\left(D-\\left\\lceil\\frac{q+1}{2}\\right\\rceil\\right).\n\\end{aligned}$$\n\nFor each residue $s\\in\\{0,\\ldots,2c-1\\}$ with feasible diameters, write $D=s+2ck$. Substituting this expression in the score gives a strictly concave quadratic in $k$ within that residue class. Take the floor and ceiling of its vertex coordinate and clamp each to the interval of feasible integer $k$. Map both integers back to diameters and combine the candidates from all classes. Prove that an integer $D$ is the diameter of some maximizing tree if and only if it is a candidate and its score is at least every candidate's score.",
+          "title": "Maximizing diameters for the inverse connective eccentricity index",
+          "value": "Determines every maximizing diameter, including ties, through a candidate set whose size is bounded in terms of the exact maximum degree alone."
+        },
+        "zh": {
+          "statement": "对给定范围内的每个顶点数 $n$ 和恰好为 $\\Delta$ 的最大度，确定使反连通偏心指数\n$$\\xi_{ce}^{-1}(T)=\\sum_{v\\in V(T)}\\frac{\\operatorname{ecc}_T(v)}{\\deg_T(v)}$$\n达到最大的树所能取到的全部直径。给出由 $n$ 和 $\\Delta$ 决定的明确判据，并证明其充分性和必要性，保留所有并列最优的直径。\n\n形式化目标采用以下余数类判据。设 $c=\\Delta-2$。可行的整数直径位于区间\n$$\\left[\\left\\lceil\\frac{n+c-1}{c+1}\\right\\rceil,\\ n-c-1\\right].$$\n对可行直径 $D$，写 $K=n-1-D=qc+r$，其中 $0\\le r<c$，并令 $A(k)=k+\\frac{1}{k+2}-\\frac12$、$\\varepsilon_D=D\\bmod 2$。标准毛虫树的得分为\n$$\\begin{aligned}\nS(D)={}&\\frac{3D^2}{8}+\\frac{3D}{2}+\\frac{\\varepsilon_D}{8}+K\\\\\n&+A(c)\\left(qD-\\left\\lfloor\\frac{(q+1)^2}{4}\\right\\rfloor\\right)\n +A(r)\\left(D-\\left\\lceil\\frac{q+1}{2}\\right\\rceil\\right).\n\\end{aligned}$$\n\n对于每个含可行直径的余数类 $s\\in\\{0,\\ldots,2c-1\\}$，写 $D=s+2ck$。代入得分后，在该余数类内得到关于 $k$ 的严格凹二次函数。将其顶点坐标向下和向上取整，再分别截到可行整数 $k$ 的区间。将所得整数换回直径，合并所有余数类的候选。证明整数 $D$ 是某棵最优树的直径，当且仅当 $D$ 是候选直径，且其得分不低于每个候选直径的得分。",
+          "title": "反连通偏心指数的最优树直径",
+          "value": "用大小仅由最大度控制的候选集合，确定所有能使指数达到最大的树的直径，并保留并列情形。"
+        }
+      }
+    }
+  }
 }
