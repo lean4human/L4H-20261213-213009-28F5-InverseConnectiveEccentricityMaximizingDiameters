@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c4e244e19bce88f6770c3a943ac7d3965a3c6f77e23719b2be60cfcac9e57cd4",
-      "source": {
-        "revision": "4444f175587892f0525b7017b3e7ed410b70ba58",
-        "path": "README.md",
-        "sha256": "2c823d1b348e5fb0f377e585af5a6415cfc349321fa21ad643a75a84355f4a43",
-        "authors": [
-          "Darja Rupnik Poklukar"
-        ],
-        "locator": "Section Seven, final paragraph, the question on classifying the maximizing diameters for the inverse connective eccentricity index",
-        "prior_credit": "Poklukar established the reduction to canonical caterpillars and gave the score at each feasible diameter. Trureturing formalized the residue-class criterion and proved that it gives all maximizing diameters in the requested range."
-      },
       "reading": {
         "en": {
           "statement": "For each order $n$ and exact maximum degree $\\Delta$ in the specified range, determine every diameter attained by a tree that maximizes the inverse connective eccentricity index\n$$\\xi_{ce}^{-1}(T)=\\sum_{v\\in V(T)}\\frac{\\operatorname{ecc}_T(v)}{\\deg_T(v)}.$$\nGive a rule in terms of $n$ and $\\Delta$ and prove both directions of the classification, including every tie.\n\nThe formal target uses the following residue-class rule. Put $c=\\Delta-2$. Feasible integer diameters lie in the interval\n$$\\left[\\left\\lceil\\frac{n+c-1}{c+1}\\right\\rceil,\\ n-c-1\\right].$$\nFor a feasible diameter $D$, write $K=n-1-D=qc+r$ with $0\\le r<c$, set $A(k)=k+\\frac{1}{k+2}-\\frac12$, and let $\\varepsilon_D=D\\bmod 2$. The canonical caterpillar score is\n$$\\begin{aligned}\nS(D)={}&\\frac{3D^2}{8}+\\frac{3D}{2}+\\frac{\\varepsilon_D}{8}+K\\\\\n&+A(c)\\left(qD-\\left\\lfloor\\frac{(q+1)^2}{4}\\right\\rfloor\\right)\n +A(r)\\left(D-\\left\\lceil\\frac{q+1}{2}\\right\\rceil\\right).\n\\end{aligned}$$\n\nFor each residue $s\\in\\{0,\\ldots,2c-1\\}$ with feasible diameters, write $D=s+2ck$. Substituting this expression in the score gives a strictly concave quadratic in $k$ within that residue class. Take the floor and ceiling of its vertex coordinate and clamp each to the interval of feasible integer $k$. Map both integers back to diameters and combine the candidates from all classes. Prove that an integer $D$ is the diameter of some maximizing tree if and only if it is a candidate and its score is at least every candidate's score.",
@@ -35,7 +23,43 @@
           "title": "反连通偏心指数的最优树直径",
           "value": "用大小仅由最大度控制的候选集合，确定所有能使指数达到最大的树的直径，并保留并列情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both interval endpoints are allowed, empty residue classes are skipped, and duplicated rounded candidates are removed by set union. The degree four case and degree equal to order minus one are included.",
+        "correspondence": {
+          "conclusion": "An integer diameter is realized by a maximizing tree exactly when it belongs to the computed candidate set and has score at least the score of every candidate.",
+          "correspondence": "Equation Four gives the feasible endpoints and Equations Seven and Eight give the score. The fixed prior solution compares a bounded number of class candidates and realizes every tied winner.",
+          "definitions": "The inverse index is the sum of eccentricity divided by degree over all vertices. The candidate scores use the canonical caterpillar formula and the residue class rule selects rounded and clamped vertex positions.",
+          "hypotheses": "The order and exact maximum degree are natural numbers. The degree is at least four and at most one less than the order. The graphs under comparison are finite simple undirected trees.",
+          "reviewer": "site-review--CHbufVk9m2A0JVJZNwVvu72paitBVnp7MgIw2Y8I98",
+          "scope": "The source question asks for every maximizing diameter of the inverse index in the degree range above. The remaining parameter and minimum questions have their own coordinates in the same paragraph.",
+          "source_statement": "In the final paragraph of Section Seven, Darja Rupnik Poklukar asks for an explicit classification of the maximizing diameters for the inverse connective eccentricity index at maximum degree at least four."
+        },
+        "dependencies": "The argument uses the feasible interval, the canonical caterpillar reduction, the path and canonical scores, and the fixed Trureturing theorem for the residue class comparison.",
+        "domains": "Finite simple undirected trees on a label set of the prescribed order are compared at one exact maximum degree. Diameter candidates are integers and their scores are rational numbers.",
+        "evidence": {
+          "audit_sha256": "d6778c0d2e76707ffdea9066a642301923c582893f8345c6b6e8fb312d650cce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ea6f1498dbf4afe8d5b845f697ef44a060f3e76e354b8e6621845eb6216f88f"
+        },
+        "nonvacuity": "The broom gives a tree at every permitted order and degree. The class of trees is finite, some tree maximizes the index, and canonical caterpillars realize the feasible diameters.",
+        "preparer": "site-publication-4444f175587892f0525b7017b3e7ed410b70ba58",
+        "reviewer": "site-review--CHbufVk9m2A0JVJZNwVvu72paitBVnp7MgIw2Y8I98",
+        "source_sha256": "2c823d1b348e5fb0f377e585af5a6415cfc349321fa21ad643a75a84355f4a43",
+        "target_digest": "c4e244e19bce88f6770c3a943ac7d3965a3c6f77e23719b2be60cfcac9e57cd4"
+      },
+      "source": {
+        "authors": [
+          "Darja Rupnik Poklukar"
+        ],
+        "locator": "Section Seven, final paragraph, the question on classifying the maximizing diameters for the inverse connective eccentricity index",
+        "path": "README.md",
+        "prior_credit": "Poklukar established the reduction to canonical caterpillars and gave the score at each feasible diameter. Trureturing formalized the residue-class criterion and proved that it gives all maximizing diameters in the requested range.",
+        "revision": "4444f175587892f0525b7017b3e7ed410b70ba58",
+        "sha256": "2c823d1b348e5fb0f377e585af5a6415cfc349321fa21ad643a75a84355f4a43"
+      },
+      "state": "ready",
+      "target_digest": "c4e244e19bce88f6770c3a943ac7d3965a3c6f77e23719b2be60cfcac9e57cd4"
     }
   }
 }
