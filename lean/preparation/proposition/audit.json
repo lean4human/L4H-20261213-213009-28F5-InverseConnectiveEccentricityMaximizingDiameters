@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order five and degree four are included, and degree equal to order minus one is allowed throughout. The degree-three case is outside the stated parameter range.",
+      "clause": "exact-degree-domain",
+      "conclusion": "Each pair of allowed order and degree gets a classification of all integer diameters using the same two implications.",
+      "definitions": "A simple graph on the finite type of vertex labels represents a finite simple undirected tree of the required order once the tree predicate holds.",
+      "dependencies": "Section Two defines trees of prescribed order and exact degree. The final paragraph of Section Seven supplies the lower cutoff on maximum degree.",
+      "hypotheses": "The degree is at least four and at most the order minus one. Equality of the graph maximum degree with the prescribed degree is required for every witness.",
+      "nonvacuity": "The broom defined in Section Two supplies a tree for each admissible pair. At order five and degree four the star already supplies an instance.",
+      "quantifiers": "The proposition quantifies over every natural order and natural maximum degree in the stated range, then over every integer diameter.",
+      "scope_and_credit": "Darja Rupnik Poklukar posed this degree range for the inverse index. The finite label type is the Lean representation of the same order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every vertex of an admissible tree has finite eccentricity and positive degree, including the leaves of degree one.",
+      "clause": "inverse-index-and-maximizer",
+      "conclusion": "Every competitor has index at most the witness index, so ties satisfy the definition of maximizing on exactly the specified tree class.",
+      "definitions": "The summand is eccentricity divided by the degree, as a rational number. Eccentricity is the greatest graph distance from the vertex, in edges.",
+      "dependencies": "The first and second sections of Poklukar give the inverse index and graph conventions. The fixed declaration uses the same comparison over trees.",
+      "hypotheses": "The target requires the witness and each competitor to be a tree of the given order and exact maximum degree. All these trees are connected and have positive vertex degrees.",
+      "nonvacuity": "The witness belongs to its own competing class. The class of graphs on the fixed finite carrier is finite, and the broom gives a member.",
+      "quantifiers": "The index sums over all vertices. The maximizer predicate compares the given tree with every tree on the same finite carrier having the same maximum degree.",
+      "scope_and_credit": "The source supplies the index and the class of trees. Representing the integer ratio as a rational calculation is part of the Lean formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. When the order is one more than the prescribed maximum degree, both endpoints are two.",
+      "clause": "feasible-diameters",
+      "conclusion": "The Lean first and last diameter definitions reproduce the endpoints of Equation Four after expressing them in terms of the capacity.",
+      "definitions": "The capacity is the maximum degree minus two. The lower endpoint is a rational ceiling and the upper endpoint is the order minus the capacity minus one.",
+      "dependencies": "Equation Two gives the leaf budget, Equation Four gives the endpoints, and Theorem Four dot Nine uses that feasible set for the canonical comparison.",
+      "hypotheses": "Positive capacity and sufficient order follow from the stated degree inequalities. The paper derives the interval from the extra leaves available along a diametral path.",
+      "nonvacuity": "The upper endpoint is attained by the broom, and the canonical construction realizes each integer in the interval.",
+      "quantifiers": "The interval describes possible values for an integer diameter at each admissible order and exact maximum degree.",
+      "scope_and_credit": "The feasible interval is taken from Poklukar. Its representation by two integer endpoint definitions is part of the frozen Lean target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The remainder may be zero. The attachment contribution at zero is zero, so the frozen sum agrees with the paper convention of omitting that last term.",
+      "clause": "canonical-score",
+      "conclusion": "The rational base terms agree with Equation Seven and the floor and ceiling corrections agree with Equation Eight.",
+      "definitions": "The definitions use the Euclidean quotient and remainder of the extra leaf budget, the parity of the diameter and the attachment contribution.",
+      "dependencies": "Proposition Five dot One and Equations Seven and Eight supply the path terms and both attachment corrections.",
+      "hypotheses": "The capacity is positive, the remainder is smaller than the capacity, and the leaf budget and attachment counts are nonnegative at feasible diameters.",
+      "nonvacuity": "At every feasible diameter a canonical caterpillar exists and attains this score. The smallest admissible order and degree give a star with zero remainder.",
+      "quantifiers": "The displayed formula gives the rational score for each feasible integer diameter at a fixed admissible order and degree.",
+      "scope_and_credit": "Poklukar gives the published score. The frozen definitions express it using integer quotient and remainder and exact rational arithmetic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty class contributes nothing. A singleton, an integral vertex or two values clamped to the same endpoint contribute one distinct value for that class.",
+      "clause": "residue-class-candidates",
+      "conclusion": "The candidate set is the union of the two images using the clamped floor and ceiling. Its size is at most four times the capacity.",
+      "definitions": "The feasible integer parameters are obtained using a ceiling and a floor. The vertex is expressed in the class coordinate before rounding, clamping and mapping back.",
+      "dependencies": "The paper supplies the feasible interval and the score. The fixed Trureturing result supplies the residue class comparison and uses the arithmetic optimality equivalence.",
+      "hypotheses": "Capacity is at least two, the step size is positive, and the class filter requires the lower integer parameter to be at most the upper one.",
+      "nonvacuity": "At least one class meets the feasible interval because the broom has a feasible diameter. The clamp of either rounded vertex is feasible in that class.",
+      "quantifiers": "There is one pass through the residue classes modulo twice the capacity. Each nonempty class contributes up to two integer diameters.",
+      "scope_and_credit": "The residue class candidate rule is the later Trureturing contribution to the classification requested by Poklukar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal candidate scores retain every tied winner. Infeasible diameters are excluded by membership on the score side and realizability on the tree side.",
+      "clause": "all-maximizing-diameters",
+      "conclusion": "The forward implication puts every maximizing tree diameter among the top-scoring candidates. The reverse implication realizes each top-scoring candidate as a globally maximizing tree.",
+      "definitions": "The tree witness has the prescribed diameter exactly and is globally optimal among trees of its prescribed order and degree. A candidate wins by a nonstrict score comparison.",
+      "dependencies": "Theorem Four dot Nine supplies the reduction, Proposition Five dot One gives its scores, and the fixed maximizing diameter theorem states both implications.",
+      "hypotheses": "The same order and exact maximum degree are used on both sides. The candidate condition explicitly requires membership in the computed finite set.",
+      "nonvacuity": "Each admissible pair has a tree and a nonempty candidate set. The fixed theorem realizes each winning candidate by a canonical caterpillar carried to the finite label type.",
+      "quantifiers": "For each admissible pair and each integer diameter, the left side asserts the existence of one maximizing tree and the right side compares with every candidate.",
+      "scope_and_credit": "The source is the explicit diameter question in the final paragraph of Section Seven. The fixed Trureturing declaration is the complete prior solution to that question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ea6f1498dbf4afe8d5b845f697ef44a060f3e76e354b8e6621845eb6216f88f",
+  "repository": "lean4human/L4H-20261213-213009-28F5-InverseConnectiveEccentricityMaximizingDiameters",
+  "reviewer_operation": "site-review--CHbufVk9m2A0JVJZNwVvu72paitBVnp7MgIw2Y8I98",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question at the end of Section Seven asks for all maximizing diameters for the inverse index when the exact maximum degree is at least four. The target quantifies over every allowed order and degree and every integer diameter, uses the source index and feasible interval, and gives a bounded candidate comparison in both directions. Its nonstrict order preserves every tie, and the reverse implication realizes each candidate winner on the stated tree class. The source provides the canonical reduction and score formula, while the fixed prior solution supplies the explicit residue class classification.",
+  "source_digest": "2c823d1b348e5fb0f377e585af5a6415cfc349321fa21ad643a75a84355f4a43",
+  "target_id": "proposition"
+}
