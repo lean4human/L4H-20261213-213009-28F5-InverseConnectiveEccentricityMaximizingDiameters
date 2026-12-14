@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,\\Delta\\in\\mathbb N$ satisfy $4\\le\\Delta\\le n-1$. All trees considered are finite simple undirected trees with $n$ vertices and maximum degree exactly $\\Delta$. The eccentricity $\\operatorname{ecc}_T(v)$ is the greatest distance from $v$ to another vertex, with distance measured in edges. The competing trees have the same order and exact maximum degree.",
+      "id": "exact-degree-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n Δ : ℕ, 4 ≤ Δ → Δ ≤ n - 1 → ∀ d : ℤ,\n    let c := Δ - 2\n    (∃ T : SimpleGraph (Fin n), T.IsTree ∧ T.maxDegree = Δ ∧\n      (T.diam : ℤ) = d ∧ poklukarIsMaximizer T) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each order $n$ and exact maximum degree $\\Delta$ in the specified range, determine every diameter attained by a tree that maximizes the inverse connective eccentricity index\n$$\\xi_{ce}^{-1}(T)=\\sum_{v\\in V(T)}\\frac{\\operatorname{ecc}_T(v)}{\\deg_T(v)}.$$\nGive a rule in terms of $n$ and $\\Delta$ and prove both directions of the classification, including every tie.",
+      "id": "inverse-index-and-maximizer",
+      "lean_fragment": "noncomputable def poklukarInverseIndex {n : ℕ} (T : SimpleGraph (Fin n)) : ℚ :=\n  ∑ v : Fin n, ((T.eccent v).toNat : ℚ) / (T.degree v : ℚ)\n\ndef poklukarIsMaximizer {n : ℕ} (T : SimpleGraph (Fin n)) : Prop :=\n  ∀ H : SimpleGraph (Fin n), H.IsTree → H.maxDegree = T.maxDegree →\n    poklukarInverseIndex H ≤ poklukarInverseIndex T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal target uses the following residue-class rule. Put $c=\\Delta-2$. Feasible integer diameters lie in the interval\n$$\\left[\\left\\lceil\\frac{n+c-1}{c+1}\\right\\rceil,\\ n-c-1\\right].$$",
+      "id": "feasible-diameters",
+      "lean_fragment": "def poklukarFirstDiameter (n c : ℤ) : ℤ := ⌈((n : ℚ) + c - 1) / (c + 1)⌉\n\ndef poklukarLastDiameter (n c : ℤ) : ℤ := n - c - 1\n\ndef poklukarFirstIndex (n c s : ℤ) : ℤ :=\n  ⌈((poklukarFirstDiameter n c : ℚ) - s) / (2 * c)⌉\n\ndef poklukarLastIndex (n c s : ℤ) : ℤ :=\n  ⌊((poklukarLastDiameter n c : ℚ) - s) / (2 * c)⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a feasible diameter $D$, write $K=n-1-D=qc+r$ with $0\\le r<c$, set $A(k)=k+\\frac{1}{k+2}-\\frac12$, and let $\\varepsilon_D=D\\bmod 2$. The canonical caterpillar score is\n$$\\begin{aligned}\nS(D)={}&\\frac{3D^2}{8}+\\frac{3D}{2}+\\frac{\\varepsilon_D}{8}+K\\\\\n&+A(c)\\left(qD-\\left\\lfloor\\frac{(q+1)^2}{4}\\right\\rfloor\\right)\n +A(r)\\left(D-\\left\\lceil\\frac{q+1}{2}\\right\\rceil\\right).\n\\end{aligned}$$",
+      "id": "canonical-score",
+      "lean_fragment": "def poklukarAttachment (k : ℚ) : ℚ := k + 1 / (k + 2) - 1 / 2\n\ndef poklukarParity (d : ℤ) : ℚ := (d % 2 : ℤ)\n\ndef poklukarScoreCorrection (c q r d : ℤ) : ℚ :=\n  poklukarAttachment c * ((q : ℚ) * d - (⌊((q : ℚ) + 1)^2 / 4⌋ : ℤ)) +\n    poklukarAttachment r * (d - (⌈((q : ℚ) + 1) / 2⌉ : ℤ))\n\n-- Equations (7) and (8) give the score of the canonical caterpillar.\ndef poklukarDiameterScore (n c d : ℤ) : ℚ :=\n  let K := n - 1 - d\n  3 * (d : ℚ)^2 / 8 + 3 * d / 2 + poklukarParity d / 8 + (K : ℚ) +\n    poklukarScoreCorrection c (K / c) (K % c) d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each residue $s\\in\\{0,\\ldots,2c-1\\}$ with feasible diameters, write $D=s+2ck$. Substituting this expression in the score gives a strictly concave quadratic in $k$ within that residue class. Take the floor and ceiling of its vertex coordinate and clamp each to the interval of feasible integer $k$. Map both integers back to diameters and combine the candidates from all classes. Prove that an integer $D$ is the diameter of some maximizing tree if and only if it is a candidate and its score is at least every candidate's score.",
+      "id": "residue-class-vertex",
+      "lean_fragment": "def poklukarLeading (c : ℚ) : ℚ :=\n  3 / 8 - poklukarAttachment c * (1 / c + 1 / (4 * c^2))\n\ndef poklukarLinear (c m r : ℚ) : ℚ :=\n  1 / 2 + poklukarAttachment c * (m / c + (m + c) / (2 * c^2)) +\n    poklukarAttachment r * (1 + 1 / (2 * c))\n\ndef poklukarFirstDiameter (n c : ℤ) : ℤ := ⌈((n : ℚ) + c - 1) / (c + 1)⌉\n\ndef poklukarLastDiameter (n c : ℤ) : ℤ := n - c - 1\n\ndef poklukarFirstIndex (n c s : ℤ) : ℤ :=\n  ⌈((poklukarFirstDiameter n c : ℚ) - s) / (2 * c)⌉\n\ndef poklukarLastIndex (n c s : ℤ) : ℤ :=\n  ⌊((poklukarLastDiameter n c : ℚ) - s) / (2 * c)⌋\n\n-- The diameter is s + 2*c*k. Express the quadratic's vertex in the k coordinate.\ndef poklukarIndexVertex (n c s : ℤ) : ℚ :=\n  let r := (n - 1 - s) % c\n  let d := -poklukarLinear c (n - 1 - r : ℤ) r / (2 * poklukarLeading c)\n  (d - s) / (2 * c)\n\ndef poklukarClampIndex (n c s k : ℤ) : ℤ :=\n  max (poklukarFirstIndex n c s) (min (poklukarLastIndex n c s) k)\n\ndef poklukarDiameterAt (c s k : ℤ) : ℤ := s + (2 * c) * k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each residue $s\\in\\{0,\\ldots,2c-1\\}$ with feasible diameters, write $D=s+2ck$. Substituting this expression in the score gives a strictly concave quadratic in $k$ within that residue class. Take the floor and ceiling of its vertex coordinate and clamp each to the interval of feasible integer $k$. Map both integers back to diameters and combine the candidates from all classes. Prove that an integer $D$ is the diameter of some maximizing tree if and only if it is a candidate and its score is at least every candidate's score.",
+      "id": "residue-class-candidates",
+      "lean_fragment": "noncomputable def poklukarDiameterCandidates (n c : ℤ) : Finset ℤ :=\n  let classes : Finset ℕ := (Finset.range (2 * c).toNat).filter fun s : ℕ =>\n    let residue := Int.ofNat s\n    poklukarFirstIndex n c residue ≤ poklukarLastIndex n c residue\n  let floorCandidates : Finset ℤ :=\n    Finset.image (fun s : ℕ =>\n      let residue := Int.ofNat s\n      poklukarDiameterAt c residue\n        (poklukarClampIndex n c residue ⌊poklukarIndexVertex n c residue⌋)) classes\n  let ceilCandidates : Finset ℤ :=\n    Finset.image (fun s : ℕ =>\n      let residue := Int.ofNat s\n      poklukarDiameterAt c residue\n        (poklukarClampIndex n c residue ⌈poklukarIndexVertex n c residue⌉)) classes\n  floorCandidates ∪ ceilCandidates",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each residue $s\\in\\{0,\\ldots,2c-1\\}$ with feasible diameters, write $D=s+2ck$. Substituting this expression in the score gives a strictly concave quadratic in $k$ within that residue class. Take the floor and ceiling of its vertex coordinate and clamp each to the interval of feasible integer $k$. Map both integers back to diameters and combine the candidates from all classes. Prove that an integer $D$ is the diameter of some maximizing tree if and only if it is a candidate and its score is at least every candidate's score.",
+      "id": "all-maximizing-diameters",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n Δ : ℕ, 4 ≤ Δ → Δ ≤ n - 1 → ∀ d : ℤ,\n    let c := Δ - 2\n    (∃ T : SimpleGraph (Fin n), T.IsTree ∧ T.maxDegree = Δ ∧\n      (T.diam : ℤ) = d ∧ poklukarIsMaximizer T) ↔\n      d ∈ poklukarDiameterCandidates n (c : ℤ) ∧\n        ∀ e ∈ poklukarDiameterCandidates n (c : ℤ),\n          poklukarDiameterScore n (c : ℤ) e ≤ poklukarDiameterScore n (c : ℤ) d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-78b85df8952bf759af8da40c24b3176511f3a984",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes all diameters attained by maximizing trees by comparing candidates whose number is bounded by the exact maximum degree. It includes every tie.",
+      "credit": "Darja Rupnik Poklukar posed the classification question and established the canonical caterpillar reduction and score. Trureturing developed the residue class criterion.",
+      "motivation": "Poklukar gives a score for each feasible diameter and asks for an explicit classification of all diameters that attain the maximum when the exact maximum degree is at least four.",
+      "statement": "For each order $n$ and exact maximum degree $\\Delta$ in the specified range, determine every diameter attained by a tree that maximizes the inverse connective eccentricity index\n$$\\xi_{ce}^{-1}(T)=\\sum_{v\\in V(T)}\\frac{\\operatorname{ecc}_T(v)}{\\deg_T(v)}.$$\nGive a rule in terms of $n$ and $\\Delta$ and prove both directions of the classification, including every tie.\n\nThe formal target uses the following residue-class rule. Put $c=\\Delta-2$. Feasible integer diameters lie in the interval\n$$\\left[\\left\\lceil\\frac{n+c-1}{c+1}\\right\\rceil,\\ n-c-1\\right].$$\nFor a feasible diameter $D$, write $K=n-1-D=qc+r$ with $0\\le r<c$, set $A(k)=k+\\frac{1}{k+2}-\\frac12$, and let $\\varepsilon_D=D\\bmod 2$. The canonical caterpillar score is\n$$\\begin{aligned}\nS(D)={}&\\frac{3D^2}{8}+\\frac{3D}{2}+\\frac{\\varepsilon_D}{8}+K\\\\\n&+A(c)\\left(qD-\\left\\lfloor\\frac{(q+1)^2}{4}\\right\\rfloor\\right)\n +A(r)\\left(D-\\left\\lceil\\frac{q+1}{2}\\right\\rceil\\right).\n\\end{aligned}$$\n\nFor each residue $s\\in\\{0,\\ldots,2c-1\\}$ with feasible diameters, write $D=s+2ck$. Substituting this expression in the score gives a strictly concave quadratic in $k$ within that residue class. Take the floor and ceiling of its vertex coordinate and clamp each to the interval of feasible integer $k$. Map both integers back to diameters and combine the candidates from all classes. Prove that an integer $D$ is the diameter of some maximizing tree if and only if it is a candidate and its score is at least every candidate's score.",
+      "title": "Maximizing diameters for the inverse connective eccentricity index"
+    },
+    "zh": {
+      "contribution": "目标以候选直径之间的得分比较，双向刻画最优树能取到的所有直径。候选数由最大度控制，判据保留全部并列最优情形。",
+      "credit": "Darja Rupnik Poklukar 提出了分类问题，并证明了标准毛虫树归约和得分公式。Trureturing 给出了余数类判据。",
+      "motivation": "原论文给出了每个可行直径的得分。作者进一步询问，树的最大度至少为四时，怎样用明确的判据确定能达到最大值的全部直径。",
+      "statement": "对给定范围内的每个顶点数 $n$ 和恰好为 $\\Delta$ 的最大度，确定使反连通偏心指数\n$$\\xi_{ce}^{-1}(T)=\\sum_{v\\in V(T)}\\frac{\\operatorname{ecc}_T(v)}{\\deg_T(v)}$$\n达到最大的树所能取到的全部直径。给出由 $n$ 和 $\\Delta$ 决定的明确判据，并证明其充分性和必要性，保留所有并列最优的直径。\n\n形式化目标采用以下余数类判据。设 $c=\\Delta-2$。可行的整数直径位于区间\n$$\\left[\\left\\lceil\\frac{n+c-1}{c+1}\\right\\rceil,\\ n-c-1\\right].$$\n对可行直径 $D$，写 $K=n-1-D=qc+r$，其中 $0\\le r<c$，并令 $A(k)=k+\\frac{1}{k+2}-\\frac12$、$\\varepsilon_D=D\\bmod 2$。标准毛虫树的得分为\n$$\\begin{aligned}\nS(D)={}&\\frac{3D^2}{8}+\\frac{3D}{2}+\\frac{\\varepsilon_D}{8}+K\\\\\n&+A(c)\\left(qD-\\left\\lfloor\\frac{(q+1)^2}{4}\\right\\rfloor\\right)\n +A(r)\\left(D-\\left\\lceil\\frac{q+1}{2}\\right\\rceil\\right).\n\\end{aligned}$$\n\n对于每个含可行直径的余数类 $s\\in\\{0,\\ldots,2c-1\\}$，写 $D=s+2ck$。代入得分后，在该余数类内得到关于 $k$ 的严格凹二次函数。将其顶点坐标向下和向上取整，再分别截到可行整数 $k$ 的区间。将所得整数换回直径，合并所有余数类的候选。证明整数 $D$ 是某棵最优树的直径，当且仅当 $D$ 是候选直径，且其得分不低于每个候选直径的得分。",
+      "title": "反连通偏心指数的最优树直径"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-213009-28F5-InverseConnectiveEccentricityMaximizingDiameters",
+  "review_scope": {
+    "boundary_cases": "The endpoints are included. The test skips empty classes, clamps both rounded indices, and retains both distinct points in a classwise tie. The score comparison also retains ties between classes.",
+    "correspondence": {
+      "conclusion": "An integer diameter is attained by a maximizing tree exactly when it is a candidate whose score is at least that of every candidate.",
+      "correspondence": "Equation Four determines the feasible interval. Theorem Four dot Nine gives canonical realization of the diameter winners. Equations Seven and Eight determine their scores, and classwise strict concavity gives the candidate comparison.",
+      "definitions": "The inverse index sums eccentricity divided by degree. The canonical caterpillar score is evaluated at integer diameters selected by rounding and clamping the vertex of a quadratic in each feasible residue class.",
+      "hypotheses": "Trees are finite, simple and undirected with prescribed natural order and exact natural maximum degree. The degree is at least four and at most one less than the order.",
+      "reviewer": "site-review-NxC6NK-UKwGd5yKDb_OBdc7FlTX7sch6c8rNEOPl6qg",
+      "scope": "The claim covers the complete inverse-index diameter question in the stated degree range. The general parameter, low exponent and minimum questions have separate statements in the same paragraph.",
+      "source_statement": "The final paragraph of Section Seven of the first arXiv version asks for an explicit classification of maximizing diameters for the inverse connective eccentricity index at maximum degree at least four."
+    },
+    "dependencies": "The source provides the feasible interval, canonical reduction and score. The residue-class calculation derives a strictly concave quadratic and tests its two nearest integers subject to the bounds.",
+    "domains": "Simple graphs on the finite label type represent trees of the prescribed order, and the competing trees all have the same exact degree. Residue members are natural numbers and diameter candidates are integers with rational scores.",
+    "nonvacuity": "The broom realizes every admissible order and exact degree. The class of trees is finite, its maximum is attained, and a canonical caterpillar realizes every winning feasible diameter.",
+    "preparer": "site-publication-78b85df8952bf759af8da40c24b3176511f3a984",
+    "reviewer": "site-review-NxC6NK-UKwGd5yKDb_OBdc7FlTX7sch6c8rNEOPl6qg",
+    "source_sha256": "838a341c77c4de32fecfa6e489399193d24cb688b65885530f3e773ea45e4f88",
+    "target_digest": "c5707447994de36645fc5b2d19860d874a2ad9ccef895ad6a92a6652d84899bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darja Rupnik Poklukar"
+    ],
+    "locator": "Section Seven, final paragraph, the question on classifying the maximizing diameters for the inverse connective eccentricity index",
+    "path": "README.md",
+    "prior_credit": "Poklukar established the reduction to canonical caterpillars and gave the score at each feasible diameter. Trureturing formalized the residue-class criterion and proved that it gives all maximizing diameters in the requested range.",
+    "revision": "78b85df8952bf759af8da40c24b3176511f3a984",
+    "sha256": "838a341c77c4de32fecfa6e489399193d24cb688b65885530f3e773ea45e4f88"
+  },
+  "source_digest": "838a341c77c4de32fecfa6e489399193d24cb688b65885530f3e773ea45e4f88",
+  "sources": {
+    "README.md": {
+      "sha256": "838a341c77c4de32fecfa6e489399193d24cb688b65885530f3e773ea45e4f88"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Classical\n\nnoncomputable def poklukarInverseIndex {n : ℕ} (T : SimpleGraph (Fin n)) : ℚ :=\n  ∑ v : Fin n, ((T.eccent v).toNat : ℚ) / (T.degree v : ℚ)\n\ndef poklukarIsMaximizer {n : ℕ} (T : SimpleGraph (Fin n)) : Prop :=\n  ∀ H : SimpleGraph (Fin n), H.IsTree → H.maxDegree = T.maxDegree →\n    poklukarInverseIndex H ≤ poklukarInverseIndex T\n\ndef poklukarAttachment (k : ℚ) : ℚ := k + 1 / (k + 2) - 1 / 2\n\ndef poklukarParity (d : ℤ) : ℚ := (d % 2 : ℤ)\n\ndef poklukarScoreCorrection (c q r d : ℤ) : ℚ :=\n  poklukarAttachment c * ((q : ℚ) * d - (⌊((q : ℚ) + 1)^2 / 4⌋ : ℤ)) +\n    poklukarAttachment r * (d - (⌈((q : ℚ) + 1) / 2⌉ : ℤ))\n\n-- Equations (7) and (8) give the score of the canonical caterpillar.\ndef poklukarDiameterScore (n c d : ℤ) : ℚ :=\n  let K := n - 1 - d\n  3 * (d : ℚ)^2 / 8 + 3 * d / 2 + poklukarParity d / 8 + (K : ℚ) +\n    poklukarScoreCorrection c (K / c) (K % c) d\n\ndef poklukarLeading (c : ℚ) : ℚ :=\n  3 / 8 - poklukarAttachment c * (1 / c + 1 / (4 * c^2))\n\ndef poklukarLinear (c m r : ℚ) : ℚ :=\n  1 / 2 + poklukarAttachment c * (m / c + (m + c) / (2 * c^2)) +\n    poklukarAttachment r * (1 + 1 / (2 * c))\n\ndef poklukarFirstDiameter (n c : ℤ) : ℤ := ⌈((n : ℚ) + c - 1) / (c + 1)⌉\n\ndef poklukarLastDiameter (n c : ℤ) : ℤ := n - c - 1\n\ndef poklukarFirstIndex (n c s : ℤ) : ℤ :=\n  ⌈((poklukarFirstDiameter n c : ℚ) - s) / (2 * c)⌉\n\ndef poklukarLastIndex (n c s : ℤ) : ℤ :=\n  ⌊((poklukarLastDiameter n c : ℚ) - s) / (2 * c)⌋\n\n-- The diameter is s + 2*c*k. Express the quadratic's vertex in the k coordinate.\ndef poklukarIndexVertex (n c s : ℤ) : ℚ :=\n  let r := (n - 1 - s) % c\n  let d := -poklukarLinear c (n - 1 - r : ℤ) r / (2 * poklukarLeading c)\n  (d - s) / (2 * c)\n\ndef poklukarClampIndex (n c s k : ℤ) : ℤ :=\n  max (poklukarFirstIndex n c s) (min (poklukarLastIndex n c s) k)\n\ndef poklukarDiameterAt (c s k : ℤ) : ℤ := s + (2 * c) * k\n\nnoncomputable def poklukarDiameterCandidates (n c : ℤ) : Finset ℤ :=\n  let classes : Finset ℕ := (Finset.range (2 * c).toNat).filter fun s : ℕ =>\n    let residue := Int.ofNat s\n    poklukarFirstIndex n c residue ≤ poklukarLastIndex n c residue\n  let floorCandidates : Finset ℤ :=\n    Finset.image (fun s : ℕ =>\n      let residue := Int.ofNat s\n      poklukarDiameterAt c residue\n        (poklukarClampIndex n c residue ⌊poklukarIndexVertex n c residue⌋)) classes\n  let ceilCandidates : Finset ℤ :=\n    Finset.image (fun s : ℕ =>\n      let residue := Int.ofNat s\n      poklukarDiameterAt c residue\n        (poklukarClampIndex n c residue ⌈poklukarIndexVertex n c residue⌉)) classes\n  floorCandidates ∪ ceilCandidates\n\ndef wishpool_target_prop : Prop :=\n  ∀ n Δ : ℕ, 4 ≤ Δ → Δ ≤ n - 1 → ∀ d : ℤ,\n    let c := Δ - 2\n    (∃ T : SimpleGraph (Fin n), T.IsTree ∧ T.maxDegree = Δ ∧\n      (T.diam : ℤ) = d ∧ poklukarIsMaximizer T) ↔\n      d ∈ poklukarDiameterCandidates n (c : ℤ) ∧\n        ∀ e ∈ poklukarDiameterCandidates n (c : ℤ),\n          poklukarDiameterScore n (c : ℤ) e ≤ poklukarDiameterScore n (c : ℤ) d\n",
+    "state": "preparing",
+    "target_digest": "c5707447994de36645fc5b2d19860d874a2ad9ccef895ad6a92a6652d84899bf"
+  },
+  "target_id": "proposition"
+}

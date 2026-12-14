@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first pair is order five and degree four. Degree equal to order minus one is allowed and gives diameter two.",
+      "clause": "exact-degree-domain",
+      "conclusion": "A single criterion applies to every admissible pair and classifies the full set of integer diameters.",
+      "definitions": "A tree on the finite vertex type Fin n has the prescribed order. Relabeling preserves the degree, distance, diameter and objective.",
+      "dependencies": "Section Two fixes the meaning of prescribed order and exact degree. The final paragraph of Section Seven supplies the degree cutoff.",
+      "hypotheses": "The degree is at least four and at most the order minus one. Every witness has maximum degree equal to the fixed parameter.",
+      "nonvacuity": "The broom realizes each admissible order and degree. At the first pair, the star already supplies a tree witness.",
+      "quantifiers": "The target quantifies over every natural order and maximum degree satisfying the given bounds, and every integer diameter.",
+      "scope_and_credit": "Poklukar asks for this inverse-index degree range. The source paper already treats maximum degree three in Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of objective values is allowed. The order bound guarantees connected trees of positive degree even when the only possibility is a star.",
+      "clause": "inverse-index-and-maximizer",
+      "conclusion": "The competitor score is required to be at most the witness score, which is the definition of attaining the global maximum at this order and degree.",
+      "definitions": "The summand divides the finite eccentricity, converted to a rational number, by the vertex degree. The order on the total is the rational order.",
+      "dependencies": "Section One defines the inverse index and Section Two gives graph distance, eccentricity and prescribed-degree conventions.",
+      "hypotheses": "The witness and each competitor are trees with at least five vertices, so eccentricities are finite and every vertex has positive degree.",
+      "nonvacuity": "There are finitely many simple graphs on the label type and the admissible tree class is nonempty, so the maximum is attained.",
+      "quantifiers": "The finite sum ranges over every vertex. A proposed tree is compared with all trees on the same finite label type having the same maximum degree.",
+      "scope_and_credit": "This is the inverse connective eccentricity specialization of the source index. Labeling the vertices preserves all attainable objective values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Endpoint equalities are allowed. When the degree equals order minus one, both diameter endpoints are two and precisely one residue class contributes.",
+      "clause": "feasible-diameters",
+      "conclusion": "An index is feasible exactly when it lies between the rounded lower and upper class bounds. The source realizes every feasible diameter.",
+      "definitions": "The first and last diameters are Equation Four with the degree reduced by two. The first and last indices express the same interval in a residue class.",
+      "dependencies": "Equation Four gives the interval. The class bounds follow by solving the diameter inequalities for the index and rounding inclusively.",
+      "hypotheses": "The reduced degree is at least two, so the divisors in the lower diameter bound and in the class-index bounds are positive.",
+      "nonvacuity": "The broom has diameter equal to the upper endpoint. The source construction gives a canonical caterpillar throughout the interval.",
+      "quantifiers": "For every admissible order and degree, the feasible diameters run over the inclusive integer interval in the manuscript.",
+      "scope_and_credit": "Poklukar supplies the feasible interval. The index bounds encode it for the residue-class comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero remainder, the attachment coefficient vanishes, implementing the omitted term in Proposition Five dot One. Both diameter parities are included.",
+      "clause": "canonical-score",
+      "conclusion": "The Lean arithmetic agrees with the path term in Equation Seven and the canonical caterpillar value in Equation Eight.",
+      "definitions": "The score adds the parity-adjusted path contribution, the extra-leaf count, and the full and partial attachment corrections.",
+      "dependencies": "Proposition Five dot One and Equations Seven and Eight supply the score. Theorem Four dot Nine reduces the global maximum to canonical caterpillars.",
+      "hypotheses": "The divisor for the Euclidean leaf-budget split is positive. Feasible diameters ensure a nonnegative leaf budget and a remainder below that divisor.",
+      "nonvacuity": "The canonical tree exists for each feasible diameter, so each rational score is attained by an admissible tree.",
+      "quantifiers": "Each admissible order and degree and each feasible diameter determines one rational canonical caterpillar score.",
+      "scope_and_credit": "The explicit canonical score and the reduction to it are Poklukar's results. The candidate rule uses their exact rational values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex beyond either endpoint gives the closest feasible endpoint after clamping. A one-point class gives that point for both roundings.",
+      "clause": "residue-class-vertex",
+      "conclusion": "The leading coefficient in the diameter variable is strictly negative and the linear coefficient agrees with expanding the canonical score on the class.",
+      "definitions": "A diameter is the residue plus the modulus times the index. The vertex in diameter coordinates is converted to the corresponding index before rounding.",
+      "dependencies": "Equation Eight provides the score. On a class the rounding errors have constant parity, leaving a quadratic with the stated vertex.",
+      "hypotheses": "The modulus is twice the reduced degree. A class fixes diameter parity and the leaf-budget remainder, and the quotient changes by two at each step.",
+      "nonvacuity": "Every feasible diameter lies in a unique residue class. With positive modulus, its index lies between the inclusive bounds of that class.",
+      "quantifiers": "Every modulus class that meets the feasible interval has a quadratic score on its interval of integer indices.",
+      "scope_and_credit": "The residue-class vertex calculation supplies the explicit diameter criterion requested by Poklukar after the canonical reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty classes contribute no points. Clamping handles boundary vertices, both roundings preserve a same-class tie, and union removes duplicate diameters.",
+      "clause": "residue-class-candidates",
+      "conclusion": "The candidate set is the union of both integer-valued images, one for the clamped floor and one for the clamped ceiling of each vertex.",
+      "definitions": "The finite set and both image domains have natural members. Each predicate and image computes with an explicit integer view of its member.",
+      "dependencies": "This definition uses the class bounds, vertex, clamp and diameter map. Its noncomputable marker permits the classical decision dependency reported by the old CI.",
+      "hypotheses": "The reduced degree is at least two. Converting twice the reduced degree to a natural number therefore preserves the modulus used for class enumeration.",
+      "nonvacuity": "The source interval is nonempty, so at least one class contributes. Each retained class supplies at most two points and both images lie in the interval.",
+      "quantifiers": "The filter ranges over every natural residue below the positive modulus and retains exactly the classes containing feasible integers.",
+      "scope_and_credit": "The natural residue type and integer view implement the same mathematical class enumeration and preserve the residue-class rule in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonstrict comparison retains equal top scores in different residue classes. Both rounded points also survive a same-class tie when both are feasible.",
+      "clause": "all-maximizing-diameters",
+      "conclusion": "A maximizing tree gives a best feasible score, hence a top candidate. Each top candidate is realized by a canonical caterpillar that attains the global maximum.",
+      "definitions": "The witness is an actual tree on the prescribed vertex type with the exact degree and diameter. The candidate test uses the canonical score.",
+      "dependencies": "Theorem Four dot Nine gives both directions of the canonical reduction. Strict concavity keeps all class maxima among the rounded and clamped candidates.",
+      "hypotheses": "The witness must attain the overall maximum. The arithmetic side requires candidate membership and a nonstrict upper comparison against each candidate score.",
+      "nonvacuity": "An admissible tree exists for each parameter pair and each feasible winning diameter has its own canonical witness. Infeasible integers have no witnesses.",
+      "quantifiers": "The equivalence holds for every admissible order and degree and for every integer diameter. The score comparison ranges over every candidate.",
+      "scope_and_credit": "This answers Poklukar's Section Seven question for the full stated inverse-index range, including all ties and both directions of the classification.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "07fee5600d946818ddc53c94bf5bbfcedcd4076ceda9ab59ae492599ff75f4e3",
+  "repository": "lean4human/L4H-20261213-213009-28F5-InverseConnectiveEccentricityMaximizingDiameters",
+  "reviewer_operation": "site-review-NxC6NK-UKwGd5yKDb_OBdc7FlTX7sch6c8rNEOPl6qg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence of the final paragraph of Section Seven asks for a classification of all maximizing diameters for the inverse index when the exact maximum degree is at least four. Every permitted order, exact degree and integer diameter is quantified. Equation Four gives feasibility, Theorem Four dot Nine reduces the problem in both directions to the canonical trees, and Equations Seven and Eight give their rational scores. Diameter parity and the leaf-budget remainder are fixed in each class. Its strictly concave quadratic attains every integer maximum at the clamped floor or ceiling of its vertex. The global comparison is nonstrict, preserving ties within and between classes, with a canonical tree witnessing every winning candidate.",
+  "source_digest": "838a341c77c4de32fecfa6e489399193d24cb688b65885530f3e773ea45e4f88",
+  "target_id": "proposition"
+}
