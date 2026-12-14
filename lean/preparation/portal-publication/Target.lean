@@ -51,13 +51,21 @@ def poklukarClampIndex (n c s k : ℤ) : ℤ :=
 
 def poklukarDiameterAt (c s k : ℤ) : ℤ := s + (2 * c) * k
 
-def poklukarDiameterCandidates (n c : ℤ) : Finset ℤ :=
-  let classes := (Finset.range (2 * c).toNat).filter fun s =>
-    poklukarFirstIndex n c s ≤ poklukarLastIndex n c s
-  (classes.image fun s : ℕ =>
-      poklukarDiameterAt c s (poklukarClampIndex n c s ⌊poklukarIndexVertex n c s⌋)) ∪
-    (classes.image fun s : ℕ =>
-      poklukarDiameterAt c s (poklukarClampIndex n c s ⌈poklukarIndexVertex n c s⌉))
+noncomputable def poklukarDiameterCandidates (n c : ℤ) : Finset ℤ :=
+  let classes : Finset ℕ := (Finset.range (2 * c).toNat).filter fun s : ℕ =>
+    let residue := Int.ofNat s
+    poklukarFirstIndex n c residue ≤ poklukarLastIndex n c residue
+  let floorCandidates : Finset ℤ :=
+    Finset.image (fun s : ℕ =>
+      let residue := Int.ofNat s
+      poklukarDiameterAt c residue
+        (poklukarClampIndex n c residue ⌊poklukarIndexVertex n c residue⌋)) classes
+  let ceilCandidates : Finset ℤ :=
+    Finset.image (fun s : ℕ =>
+      let residue := Int.ofNat s
+      poklukarDiameterAt c residue
+        (poklukarClampIndex n c residue ⌈poklukarIndexVertex n c residue⌉)) classes
+  floorCandidates ∪ ceilCandidates
 
 def wishpool_target_prop : Prop :=
   ∀ n Δ : ℕ, 4 ≤ Δ → Δ ≤ n - 1 → ∀ d : ℤ,
