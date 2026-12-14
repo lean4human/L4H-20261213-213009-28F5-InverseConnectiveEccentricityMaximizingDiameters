@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "c4e244e19bce88f6770c3a943ac7d3965a3c6f77e23719b2be60cfcac9e57cd4",
+      "target_digest": "c5707447994de36645fc5b2d19860d874a2ad9ccef895ad6a92a6652d84899bf",
       "source": {
-        "revision": "4444f175587892f0525b7017b3e7ed410b70ba58",
+        "revision": "78b85df8952bf759af8da40c24b3176511f3a984",
         "path": "README.md",
-        "sha256": "2c823d1b348e5fb0f377e585af5a6415cfc349321fa21ad643a75a84355f4a43",
+        "sha256": "838a341c77c4de32fecfa6e489399193d24cb688b65885530f3e773ea45e4f88",
         "authors": [
           "Darja Rupnik Poklukar"
         ],
